@@ -1,0 +1,107 @@
+[gd_scene load_steps=11 format=3 uid="uid://ur3o7uaj2r4b"]
+
+[ext_resource type="Texture2D" uid="uid://bwsh7dqnxhg08" path="res://sprites/background_pattern.png" id="1_gbcur"]
+[ext_resource type="PackedScene" uid="uid://csnbn22b3nm50" path="res://scenes/MediumBlock.tscn" id="1_svqw7"]
+[ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_t16kt"]
+[ext_resource type="PackedScene" uid="uid://dyex0edi5xexd" path="res://scenes/SmallBlock.tscn" id="3_fwbwv"]
+[ext_resource type="PackedScene" uid="uid://c60btntp7x50p" path="res://scenes/Board.tscn" id="3_gl4gi"]
+[ext_resource type="PackedScene" uid="uid://cj5wfgacpuqbw" path="res://scenes/LargeBlock.tscn" id="4_jt0ts"]
+[ext_resource type="PackedScene" uid="uid://bnlus0not055k" path="res://mouse/mouse.tscn" id="6_lwqtp"]
+[ext_resource type="PackedScene" uid="uid://bsqsyu3h7svyl" path="res://scenes/BlockQueue.tscn" id="8_2n3bo"]
+[ext_resource type="AudioStream" uid="uid://bslbwmeep2gq5" path="res://348112__lilmati__crunch.wav" id="8_rt73f"]
+[ext_resource type="PackedScene" uid="uid://dhbmlijb2fobx" path="res://scenes/BackgroundMusic.tscn" id="9_4fgut"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_gbcur")
+stretch_mode = 1
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("1_t16kt")
+
+[node name="Board" parent="LevelManager" instance=ExtResource("3_gl4gi")]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -59.0
+offset_right = 144.0
+offset_bottom = 69.0
+grow_horizontal = 1
+
+[node name="BlockQueue" parent="LevelManager" instance=ExtResource("8_2n3bo")]
+offset_left = 230.0
+offset_top = 90.0
+offset_right = 230.0
+offset_bottom = 90.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelManager"]
+offset_left = 331.0
+offset_top = 7.0
+offset_right = 383.0
+offset_bottom = 99.0
+alignment = 1
+
+[node name="SmallBlock" parent="LevelManager/VBoxContainer" instance=ExtResource("3_fwbwv")]
+layout_mode = 2
+
+[node name="MediumBlock" parent="LevelManager/VBoxContainer" instance=ExtResource("1_svqw7")]
+layout_mode = 2
+
+[node name="LargeBlock" parent="LevelManager/VBoxContainer" instance=ExtResource("4_jt0ts")]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="LevelManager"]
+offset_left = 17.0
+offset_top = 19.0
+offset_right = 36.0
+offset_bottom = 31.0
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 2
+
+[node name="ScoreBar" type="ProgressBar" parent="LevelManager"]
+offset_left = 55.0
+offset_top = 23.0
+offset_right = 142.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 8
+step = 10.0
+rounded = true
+show_percentage = false
+
+[node name="TargetLabel" type="Label" parent="LevelManager"]
+offset_left = 36.0
+offset_top = 19.0
+offset_right = 53.0
+offset_bottom = 31.0
+theme_override_font_sizes/font_size = 8
+text = "/100"
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="LevelManager"]
+stream = ExtResource("8_rt73f")
+volume_db = 2.0
+
+[node name="TestDataLabel" type="Label" parent="LevelManager"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Mouse" parent="." instance=ExtResource("6_lwqtp")]
+
+[node name="BackgroundMusic" parent="." instance=ExtResource("9_4fgut")]
+volume_db = -3.0
+autoplay = true

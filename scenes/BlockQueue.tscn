@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsqsyu3h7svyl"]
+
+[ext_resource type="Script" path="res://scripts/BlockQueue.gd" id="1_t3w6l"]
+[ext_resource type="PackedScene" uid="uid://dyex0edi5xexd" path="res://scenes/SmallBlock.tscn" id="2_qpt1n"]
+[ext_resource type="Texture2D" uid="uid://d4kathq7nsoxo" path="res://sprites/queue_frame.png" id="2_rgp2r"]
+[ext_resource type="PackedScene" uid="uid://csnbn22b3nm50" path="res://scenes/MediumBlock.tscn" id="3_d34nh"]
+[ext_resource type="PackedScene" uid="uid://cj5wfgacpuqbw" path="res://scenes/LargeBlock.tscn" id="4_uly17"]
+
+[node name="BlockQueue" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t3w6l")
+block_scene_small = ExtResource("2_qpt1n")
+block_scene_medium = ExtResource("3_d34nh")
+block_scene_large = ExtResource("4_uly17")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -38.0
+offset_right = 38.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rgp2r")
+stretch_mode = 2
+
+[node name="BlockContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2

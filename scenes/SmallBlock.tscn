@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyex0edi5xexd"]
+
+[ext_resource type="Texture2D" uid="uid://phm6tv8p136d" path="res://sprites/small_biscuit.png" id="1_3ffat"]
+[ext_resource type="Script" path="res://scripts/Block.gd" id="2_wboym"]
+
+[node name="SmallBlock" type="TextureRect"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+size_flags_horizontal = 4
+texture = ExtResource("1_3ffat")
+stretch_mode = 2
+script = ExtResource("2_wboym")
+offsets = Array[Vector2i]([Vector2i(0, 0)])
+drop_texture = ExtResource("1_3ffat")
+metadata/_edit_use_anchors_ = true

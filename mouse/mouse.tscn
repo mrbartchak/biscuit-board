@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnlus0not055k"]
+
+[ext_resource type="Texture2D" uid="uid://bhknwd44byp3k" path="res://mouse/kenney_cursor.png" id="1_2jjxa"]
+[ext_resource type="Script" path="res://mouse/mouse.gd" id="2_tvusd"]
+
+[node name="Mouse" type="Sprite2D"]
+z_index = 4096
+texture = ExtResource("1_2jjxa")
+offset = Vector2(4, 6)
+script = ExtResource("2_tvusd")

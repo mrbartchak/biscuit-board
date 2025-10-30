@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhbmlijb2fobx"]
+
+[ext_resource type="AudioStream" uid="uid://cvuqb3di057ij" path="res://ChillLofiR.mp3" id="1_kvw4p"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_kvw4p")

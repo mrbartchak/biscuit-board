@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj5wfgacpuqbw"]
+
+[ext_resource type="Texture2D" uid="uid://b4p83ihpntx6k" path="res://sprites/large_biscuit.png" id="1_trl31"]
+[ext_resource type="Script" path="res://scripts/Block.gd" id="2_jbgjq"]
+
+[node name="LargeBlock" type="TextureRect"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 34.0
+offset_bottom = 34.0
+texture = ExtResource("1_trl31")
+stretch_mode = 2
+script = ExtResource("2_jbgjq")
+offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)])
+drop_texture = ExtResource("1_trl31")
+metadata/_edit_use_anchors_ = true
